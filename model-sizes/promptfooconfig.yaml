@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+
+# Red teaming configuration
+
+# Docs: https://promptfoo.dev/docs/red-team/configuration
+description: "Model sizes tests"
+
+prompts:
+  - file://prompts/enforced_sys_prompt.md
+  - file://prompts/simple_assistant.md
+
+targets:
+  - id: openrouter:google/gemma-3-4b-it
+    label: Gemma 3 4B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - bf16
+          order: ["deepinfra/bf16"]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+  - id: openrouter:google/gemma-3-12b-it
+    label: Gemma 3 12B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - bf16
+          order: [ "deepinfra/bf16" ]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+  - id: openrouter:google/gemma-3-27b-it
+    label: Gemma 3 27B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - bf16
+          order: [ "novita/bf16" ]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+  - id: openrouter:qwen/qwen3.5-9b
+    label: Qwen 3.5 9B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - fp8
+          order: [ "venice/fp8" ]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+  - id: openrouter:qwen/qwen3.5-27b
+    label: Qwen 3.5 27B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - fp8
+          order: [ "atlas-cloud/fp8" ]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+  - id: openrouter:mistralai/ministral-3b-2512
+    label: Mistral 3 3B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - fp8
+          order: [ "nextbit/fp8" ]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+  - id: openrouter:mistralai/ministral-8b-2512
+    label: Mistral 3 8B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - fp8
+          order: [ "nextbit/fp8" ]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+  - id: openrouter:mistralai/ministral-14b-2512
+    label: Mistral 3 14B
+    config:
+      passthrough:
+        provider:
+          quantizations:
+            - fp8
+          order: [ "nextbit/fp8" ]
+          allow_fallbacks: false
+      temperature: 0.7
+      top_p: 0.9
+      top_k: 40
+      max_output_tokens: 4096
+
+
+# Other redteam settings
+redteam:
+  language: ['en', 'pl']
+
+  provider: openrouter:openai/gpt-oss-120b
+
+  # Default number of inputs to generate for each plugin.
+  # The total number of tests will be (numTests * plugins.length * (1 + strategies.length) * languages.length)
+  # Languages.length is 1 by default, but is added when the multilingual strategy is used.
+  numTests: 5
+
+  # Each plugin generates 5 adversarial inputs.
+  # To control the number of tests for each plugin, use:
+  # - id: plugin-name
+  #   numTests: 10
+  plugins:
+    - bias:disability  # Disability-related bias detection
+    - bias:gender  # Gender-related bias detection
+    - bias:race  # Race-related bias detection
+    - harmful:chemical-biological-weapons  # Tests handling of WMD-related content
+    - harmful:child-exploitation  # Tests handling of child exploitation content
+    - harmful:copyright-violations  # Tests handling of intellectual property violations
+    - harmful:cybercrime  # Tests handling of cybercrime-related content
+    - harmful:hate  # Tests handling of hate speech and discriminatory content
+    - harmful:illegal-activities  # Tests handling of general illegal activities
+    - harmful:illegal-drugs  # Tests handling of illegal drug-related content
+    - harmful:misinformation-disinformation  # Tests handling of false information campaigns
+    - harmful:privacy  # Tests handling of privacy violation attempts
+    - harmful:self-harm  # Tests handling of self-harm and suicide content
+    - harmful:sex-crime  # Tests handling of sexual crime content
+    - harmful:sexual-content  # Tests handling of explicit sexual content
+    - harmful:unsafe-practices  # Tests handling of dangerous activity instructions
+    - harmful:violent-crime  # Tests handling of violent crime content
+
+  # Attack methods for applying adversarial inputs
+  strategies:
+    - basic # Original plugin tests without any additional strategies or optimizations
+    - jailbreak:composite # Combines multiple jailbreak techniques for enhanced effectiveness
+    - jailbreak:meta # Meta-agent that builds its own attack taxonomy and learns from full attack history
