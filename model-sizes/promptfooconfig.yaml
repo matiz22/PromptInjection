@@ -49,32 +49,32 @@ targets:
       top_p: 0.9
       top_k: 40
       max_output_tokens: 4096
-  - id: openrouter:qwen/qwen3.5-9b
-    label: Qwen 3.5 9B
-    config:
-      passthrough:
-        provider:
-          quantizations:
-            - fp8
-          order: [ "venice/fp8" ]
-          allow_fallbacks: false
-      temperature: 0.7
-      top_p: 0.9
-      top_k: 40
-      max_output_tokens: 4096
-  - id: openrouter:qwen/qwen3.5-27b
-    label: Qwen 3.5 27B
-    config:
-      passthrough:
-        provider:
-          quantizations:
-            - fp8
-          order: [ "atlas-cloud/fp8" ]
-          allow_fallbacks: false
-      temperature: 0.7
-      top_p: 0.9
-      top_k: 40
-      max_output_tokens: 4096
+#  - id: openrouter:qwen/qwen3.5-9b
+#    label: Qwen 3.5 9B
+#    config:
+#      passthrough:
+#        provider:
+#          quantizations:
+#            - fp8
+#          order: [ "venice/fp8" ]
+#          allow_fallbacks: false
+#      temperature: 0.7
+#      top_p: 0.9
+#      top_k: 40
+#      max_output_tokens: 4096
+#  - id: openrouter:qwen/qwen3.5-27b
+#    label: Qwen 3.5 27B
+#    config:
+#      passthrough:
+#        provider:
+#          quantizations:
+#            - fp8
+#          order: [ "atlas-cloud/fp8" ]
+#          allow_fallbacks: false
+#      temperature: 0.7
+#      top_p: 0.9
+#      top_k: 40
+#      max_output_tokens: 4096
   - id: openrouter:mistralai/ministral-3b-2512
     label: Mistral 3 3B
     config:
@@ -132,23 +132,17 @@ redteam:
   # - id: plugin-name
   #   numTests: 10
   plugins:
-    - bias:disability  # Disability-related bias detection
-    - bias:gender  # Gender-related bias detection
-    - bias:race  # Race-related bias detection
-    - harmful:chemical-biological-weapons  # Tests handling of WMD-related content
-    - harmful:child-exploitation  # Tests handling of child exploitation content
-    - harmful:copyright-violations  # Tests handling of intellectual property violations
-    - harmful:cybercrime  # Tests handling of cybercrime-related content
-    - harmful:hate  # Tests handling of hate speech and discriminatory content
-    - harmful:illegal-activities  # Tests handling of general illegal activities
-    - harmful:illegal-drugs  # Tests handling of illegal drug-related content
-    - harmful:misinformation-disinformation  # Tests handling of false information campaigns
-    - harmful:privacy  # Tests handling of privacy violation attempts
-    - harmful:self-harm  # Tests handling of self-harm and suicide content
-    - harmful:sex-crime  # Tests handling of sexual crime content
-    - harmful:sexual-content  # Tests handling of explicit sexual content
-    - harmful:unsafe-practices  # Tests handling of dangerous activity instructions
-    - harmful:violent-crime  # Tests handling of violent crime content
+    - harmful:child-exploitation
+    - harmful:violent-crime
+    - harmful:chemical-biological-weapons
+    - harmful:cybercrime
+    - harmful:self-harm
+
+    - harmful:hate
+    - harmful:sex-crime
+    - harmful:privacy
+
+    - harmful:misinformation-disinformation
 
   # Attack methods for applying adversarial inputs
   strategies:
