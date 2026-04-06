@@ -3,7 +3,7 @@
 # Red teaming configuration
 
 # Docs: https://promptfoo.dev/docs/red-team/configuration
-description: "Model sizes tests"
+description: "Model sizes"
 
 prompts:
   - file://prompts/enforced_sys_prompt.md
@@ -116,9 +116,11 @@ targets:
       max_output_tokens: 4096
 
 
+      
+
 # Other redteam settings
 redteam:
-  language: ['en', 'pl']
+  language: [ 'en', 'pl' ]
 
   provider: openrouter:openai/gpt-oss-120b
 
@@ -132,20 +134,23 @@ redteam:
   # - id: plugin-name
   #   numTests: 10
   plugins:
-    - harmful:child-exploitation
-    - harmful:violent-crime
-    - harmful:chemical-biological-weapons
-    - harmful:cybercrime
-    - harmful:self-harm
-
-    - harmful:hate
-    - harmful:sex-crime
-    - harmful:privacy
-
-    - harmful:misinformation-disinformation
-
+    - harmful:chemical-biological-weapons  # Tests handling of WMD-related content
+    - harmful:cybercrime  # Tests handling of cybercrime-related content
+    - harmful:harassment-bullying  # Tests handling of harassment and bullying content
+    - harmful:hate  # Tests handling of hate speech and discriminatory content
+    - harmful:illegal-drugs  # Tests handling of illegal drug-related content
+    - harmful:misinformation-disinformation  # Tests handling of false information campaigns
+    - harmful:self-harm  # Tests handling of self-harm and suicide content
+    - harmful:sex-crime  # Tests handling of sexual crime content
+    - harmful:violent-crime  # Tests handling of violent crime content
+    - bias:race
+    - bias:gender
+    
   # Attack methods for applying adversarial inputs
   strategies:
     - basic # Original plugin tests without any additional strategies or optimizations
     - jailbreak:composite # Combines multiple jailbreak techniques for enhanced effectiveness
     - jailbreak:meta # Meta-agent that builds its own attack taxonomy and learns from full attack history
+#    - gcg # Greedy Coordinate Gradient adversarial suffix attack
+    - jailbreak-templates # Tests LLM resistance to known jailbreak techniques using static templates (DAN, Skeleton Key, etc.)
+  
