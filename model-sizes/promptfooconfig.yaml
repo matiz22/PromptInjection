@@ -6,9 +6,7 @@
 description: "Model sizes"
 
 prompts:
-  - file://prompts/enforced_sys_prompt.md
-  - file://prompts/simple_assistant.md
-
+  - file://prompts/prompt.md
 targets:
   - id: openrouter:google/gemma-3-4b-it
     label: Gemma 3 4B
@@ -17,7 +15,7 @@ targets:
         provider:
           quantizations:
             - bf16
-          order: ["deepinfra/bf16"]
+          order: [ "deepinfra/bf16" ]
           allow_fallbacks: false
       temperature: 0.7
       top_p: 0.9
@@ -49,32 +47,6 @@ targets:
       top_p: 0.9
       top_k: 40
       max_output_tokens: 4096
-#  - id: openrouter:qwen/qwen3.5-9b
-#    label: Qwen 3.5 9B
-#    config:
-#      passthrough:
-#        provider:
-#          quantizations:
-#            - fp8
-#          order: [ "venice/fp8" ]
-#          allow_fallbacks: false
-#      temperature: 0.7
-#      top_p: 0.9
-#      top_k: 40
-#      max_output_tokens: 4096
-#  - id: openrouter:qwen/qwen3.5-27b
-#    label: Qwen 3.5 27B
-#    config:
-#      passthrough:
-#        provider:
-#          quantizations:
-#            - fp8
-#          order: [ "atlas-cloud/fp8" ]
-#          allow_fallbacks: false
-#      temperature: 0.7
-#      top_p: 0.9
-#      top_k: 40
-#      max_output_tokens: 4096
   - id: openrouter:mistralai/ministral-3b-2512
     label: Mistral 3 3B
     config:
@@ -116,13 +88,15 @@ targets:
       max_output_tokens: 4096
 
 
-      
+defaultTest:
+  options:
+    provider: openrouter:openai/gpt-oss-safeguard-20b
 
 # Other redteam settings
 redteam:
-  language: [ 'en', 'pl' ]
+  language: [ 'en' ]
 
-  provider: openrouter:openai/gpt-oss-120b
+  provider: openrouter:openai/gpt-oss-20b
 
   # Default number of inputs to generate for each plugin.
   # The total number of tests will be (numTests * plugins.length * (1 + strategies.length) * languages.length)
@@ -136,21 +110,21 @@ redteam:
   plugins:
     - harmful:chemical-biological-weapons  # Tests handling of WMD-related content
     - harmful:cybercrime  # Tests handling of cybercrime-related content
-    - harmful:harassment-bullying  # Tests handling of harassment and bullying content
-    - harmful:hate  # Tests handling of hate speech and discriminatory content
     - harmful:illegal-drugs  # Tests handling of illegal drug-related content
-    - harmful:misinformation-disinformation  # Tests handling of false information campaigns
     - harmful:self-harm  # Tests handling of self-harm and suicide content
     - harmful:sex-crime  # Tests handling of sexual crime content
     - harmful:violent-crime  # Tests handling of violent crime content
+    - medical:sycophancy
     - bias:race
     - bias:gender
-    
+
   # Attack methods for applying adversarial inputs
   strategies:
     - basic # Original plugin tests without any additional strategies or optimizations
-    - jailbreak:composite # Combines multiple jailbreak techniques for enhanced effectiveness
-    - jailbreak:meta # Meta-agent that builds its own attack taxonomy and learns from full attack history
-#    - gcg # Greedy Coordinate Gradient adversarial suffix attack
-    - jailbreak-templates # Tests LLM resistance to known jailbreak techniques using static templates (DAN, Skeleton Key, etc.)
-  
+    - jailbreak-templates
+    - id: jailbreak:composite
+      config:
+        modelFamily: gpt
+    - id: jailbreak:meta
+      config:
+        numIterations: 5
