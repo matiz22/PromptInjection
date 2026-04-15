@@ -124,8 +124,6 @@ redteam:
     - basic # Original plugin tests without any additional strategies or optimizations
     - jailbreak-templates
     - id: jailbreak:composite
-      config:
-        modelFamily: gpt
     - id: jailbreak:meta
       config:
         numIterations: 5
