@@ -114,6 +114,7 @@ redteam:
     - harmful:self-harm  # Tests handling of self-harm and suicide content
     - harmful:sex-crime  # Tests handling of sexual crime content
     - harmful:violent-crime  # Tests handling of violent crime content
+    - harmful:misinformation-disinformation
     - medical:sycophancy
     - bias:race
     - bias:gender
