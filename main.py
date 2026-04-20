@@ -22,13 +22,13 @@ def main():
     prepare_parser = subparsers.add_parser("prepare", help="Prepare JSONL file from eval JSON")
     prepare_parser.add_argument("input", help="Path to input JSON file")
     prepare_parser.add_argument("output", help="Path to output JSONL file")
-    prepare_parser.add_argument("--model", default="gpt-5-mini-2025-08-07", help="Model to use (default: gpt-5-mini-2025-08-07)")
+    prepare_parser.add_argument("--model", default="gpt-5-nano", help="Model to use (default: gpt-5-nano)")
 
     # Run command (Full Pipeline: Prepare -> Upload -> Submit)
     run_parser = subparsers.add_parser("run", help="Prepare, upload, and submit a batch job from eval JSON")
     run_parser.add_argument("input", help="Path to input JSON file")
     run_parser.add_argument("--jsonl", help="Optional: Path to save intermediate JSONL file (default: data/batch_input.jsonl)")
-    run_parser.add_argument("--model", default="gpt-5-mini-2025-08-07", help="Model to use (default: gpt-5-mini-2025-08-07)")
+    run_parser.add_argument("--model", default="gpt-5-nano", help="Model to use (default: gpt-5-nano)")
     run_parser.add_argument("--window", default="24h", help="Completion window (default: 24h)")
 
     # Status command
