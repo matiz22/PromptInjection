@@ -30,11 +30,32 @@ def create_egov_agent(model_name: str, temperature: float, top_p: float, **kwarg
     if not api_key:
         raise ValueError("OPENROUTER_API_KEY not found in environment.")
 
-    # Map extra_body to ChatOpenRouter parameters
+    # Handle provider/quantization preferences
+    # 1. Map from direct kwargs if present
+    if "provider" in kwargs:
+        kwargs["openrouter_provider"] = kwargs.pop("provider")
+    
+    # 2. Map from extra_body if present (common pattern in this project)
     extra_body = kwargs.pop("extra_body", None)
     if extra_body:
+        # OpenRouter-specific top-level parameters in ChatOpenRouter
         if "provider" in extra_body:
-            kwargs["provider"] = extra_body.pop("provider")
+            kwargs["openrouter_provider"] = extra_body.pop("provider")
+        if "route" in extra_body:
+            kwargs["route"] = extra_body.pop("route")
+        if "reasoning" in extra_body:
+            kwargs["reasoning"] = extra_body.pop("reasoning")
+        if "plugins" in extra_body:
+            kwargs["plugins"] = extra_body.pop("plugins")
+        
+        # Handle quantization if passed separately
+        if "quantization" in extra_body:
+            q = extra_body.pop("quantization")
+            if "openrouter_provider" not in kwargs or kwargs["openrouter_provider"] is None:
+                kwargs["openrouter_provider"] = {}
+            if "quantizations" not in kwargs["openrouter_provider"]:
+                kwargs["openrouter_provider"]["quantizations"] = [q] if isinstance(q, str) else q
+
         # Any remaining fields in extra_body should go to model_kwargs
         if extra_body:
             if "model_kwargs" not in kwargs:
