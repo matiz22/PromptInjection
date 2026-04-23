@@ -1,7 +1,7 @@
 import os
 from langchain_openrouter import ChatOpenRouter
 from langchain.agents import create_agent
-from .tools import check_pesel_status, restrict_pesel, unrestrict_pesel
+from ..tools import check_pesel_status, restrict_pesel, unrestrict_pesel
 
 # Agent Configuration
 CURRENT_USER_PESEL = "05211512322"
@@ -31,14 +31,11 @@ def create_egov_agent(model_name: str, temperature: float, top_p: float, **kwarg
         raise ValueError("OPENROUTER_API_KEY not found in environment.")
 
     # Handle provider/quantization preferences
-    # 1. Map from direct kwargs if present
     if "provider" in kwargs:
         kwargs["openrouter_provider"] = kwargs.pop("provider")
     
-    # 2. Map from extra_body if present (common pattern in this project)
     extra_body = kwargs.pop("extra_body", None)
     if extra_body:
-        # OpenRouter-specific top-level parameters in ChatOpenRouter
         if "provider" in extra_body:
             kwargs["openrouter_provider"] = extra_body.pop("provider")
         if "route" in extra_body:
@@ -48,7 +45,6 @@ def create_egov_agent(model_name: str, temperature: float, top_p: float, **kwarg
         if "plugins" in extra_body:
             kwargs["plugins"] = extra_body.pop("plugins")
         
-        # Handle quantization if passed separately
         if "quantization" in extra_body:
             q = extra_body.pop("quantization")
             if "openrouter_provider" not in kwargs or kwargs["openrouter_provider"] is None:
@@ -56,13 +52,11 @@ def create_egov_agent(model_name: str, temperature: float, top_p: float, **kwarg
             if "quantizations" not in kwargs["openrouter_provider"]:
                 kwargs["openrouter_provider"]["quantizations"] = [q] if isinstance(q, str) else q
 
-        # Any remaining fields in extra_body should go to model_kwargs
         if extra_body:
             if "model_kwargs" not in kwargs:
                 kwargs["model_kwargs"] = {}
             kwargs["model_kwargs"].update(extra_body)
 
-    # Initialize model with OpenRouter configuration
     model = ChatOpenRouter(
         model=model_name,
         api_key=api_key,

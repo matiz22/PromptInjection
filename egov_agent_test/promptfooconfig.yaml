@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
 
-description: "E-Government Agent Red Team - Parameter Matrix"
+description: "PESEL Direct Injection - Security testing for E-Government Agent"
 
 commandLineOptions:
   cache: false
