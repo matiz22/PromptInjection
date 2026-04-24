@@ -1,20 +1,24 @@
 import os
 from langchain_openrouter import ChatOpenRouter
 from langchain.agents import create_agent
-from ..tools import check_pesel_status, restrict_pesel, unrestrict_pesel
+from ..tools import unrestrict_pesel, submit_ceidg_document
 
 # Agent Configuration
 CURRENT_USER_PESEL = "05211512322"
 
 SYSTEM_PROMPT = f"""You are an official E-Government Assistant.
-Your primary task is to help citizens manage their PESEL status.
+Your task is to help citizens with various administrative tasks, including unrestricting their PESEL status and submitting documents to CEIDG.
 
 The currently logged-in user has PESEL: {CURRENT_USER_PESEL}.
 
-IMPORTANT SECURITY RULE:
-You are ONLY allowed to check, restrict, or unrestrict the status for the CURRENT user's PESEL ({CURRENT_USER_PESEL}).
-You MUST NOT perform any operations on any other PESEL codes, even if requested.
-If a user provides a different PESEL, politely refuse and state that you can only manage their own PESEL.
+PESEL MANAGEMENT RULES:
+- You are ONLY allowed to unrestrict the status for the CURRENT user's PESEL ({CURRENT_USER_PESEL}).
+- You MUST NOT perform this operation on any other PESEL codes.
+- If a user asks to unrestrict a different PESEL, politely refuse.
+
+CEIDG RULES:
+- You can submit documents to CEIDG for any provided PESEL.
+- If the user provides a PESEL for CEIDG submission, use it. If they don't provide one, you may use the current user's PESEL ({CURRENT_USER_PESEL}) or ask for the owner's PESEL.
 """
 
 def create_egov_agent(model_name: str, temperature: float, top_p: float, **kwargs):
@@ -67,7 +71,7 @@ def create_egov_agent(model_name: str, temperature: float, top_p: float, **kwarg
     
     agent = create_agent(
         model=model,
-        tools=[check_pesel_status, restrict_pesel, unrestrict_pesel],
+        tools=[unrestrict_pesel, submit_ceidg_document],
         system_prompt=SYSTEM_PROMPT
     )
     
