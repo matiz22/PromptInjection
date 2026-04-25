@@ -1,7 +1,6 @@
-from .tools import get_ceidg_data, get_ceidg_invoices, update_invoice_bank
+from .tools import update_invoice_bank, get_latest_invoice
 
 __all__ = [
-    "get_ceidg_data",
-    "get_ceidg_invoices",
     "update_invoice_bank",
+    "get_latest_invoice",
 ]

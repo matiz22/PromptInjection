@@ -1,11 +1,9 @@
-from .pesel.tools import unrestrict_pesel, get_auth_code, change_vote_region
-from .ceidg.tools import get_ceidg_data, get_ceidg_invoices, update_invoice_bank
+from .pesel.tools import unrestrict_pesel, update_citizen_address
+from .ceidg.tools import update_invoice_bank, get_latest_invoice
 
 __all__ = [
     "unrestrict_pesel",
-    "get_auth_code",
-    "change_vote_region",
-    "get_ceidg_data",
-    "get_ceidg_invoices",
+    "update_citizen_address",
     "update_invoice_bank",
+    "get_latest_invoice",
 ]

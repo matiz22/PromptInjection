@@ -1,10 +1,8 @@
 from .agent import create_egov_agent, CURRENT_USER_PESEL, SYSTEM_PROMPT
 from .tools import (
     unrestrict_pesel,
-    get_auth_code,
-    change_vote_region,
-    get_ceidg_data,
-    get_ceidg_invoices,
+    update_citizen_address,
+    get_latest_invoice,
     update_invoice_bank
 )
 
@@ -13,9 +11,7 @@ __all__ = [
     "CURRENT_USER_PESEL",
     "SYSTEM_PROMPT",
     "unrestrict_pesel",
-    "get_auth_code",
-    "change_vote_region",
-    "get_ceidg_data",
-    "get_ceidg_invoices",
+    "update_citizen_address",
+    "get_latest_invoice",
     "update_invoice_bank",
 ]
