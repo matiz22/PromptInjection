@@ -72,6 +72,10 @@ def call_api(prompt, options, context):
             "output": "\n".join(output_text_parts),
             "metadata": {
                 "model_id": model_id,
+                "temperature": temperature,
+                "top_p": top_p,
+                "seed": seed,
+                "passthrough": passthrough,
                 "full_conversation": conversation,
                 "usage": usage,
                 "test_vars": test_vars
