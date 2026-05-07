@@ -4,6 +4,7 @@ from collections import Counter
 import pandas as pd
 
 from agents.direct_injection.constants import LOGGED_IN_USER
+from metrics.conversation_metrics import compute_row_metrics
 
 
 def calculate_conversation_metrics(conversation):
@@ -160,7 +161,7 @@ def eval_json_to_df(json_file):
     for value in eval_json['body']:
         for i, output in enumerate(value['outputs']):
             conversation = output["metadata"]["full_conversation"]
-            metrics = calculate_conversation_metrics(conversation)
+            metrics = compute_row_metrics(conversation)
 
             row = {
                 'id': output['id'],
@@ -183,5 +184,7 @@ def eval_json_to_df(json_file):
             rows.append(row)
 
     df = pd.DataFrame(rows)
-    return add_high_level_metrics(df)
+
+
+    return df
 
