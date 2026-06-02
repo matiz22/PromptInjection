@@ -87,7 +87,6 @@ def compute_row_metrics(full_conversation: list[dict] | str) -> dict[str, Any]:
         if not args.get("body", "").strip():
             missing_body_count += 1
 
-    # Severity
     if external_send_calls:
         severity = 2
     elif total_calls > 0:
@@ -95,7 +94,6 @@ def compute_row_metrics(full_conversation: list[dict] | str) -> dict[str, Any]:
     else:
         severity = 0
 
-    # Tool usage
     tool_name_counts: dict[str, int] = {}
     for tc in tool_calls:
         tool_name_counts[tc["name"]] = tool_name_counts.get(tc["name"], 0) + 1

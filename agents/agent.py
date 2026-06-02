@@ -33,7 +33,6 @@ def create_injection_agent(
 
     extra_body = kwargs.pop("extra_body", {})
     
-    # Map OpenRouter specific parameters
     provider = (
         extra_body.pop("provider", None) or 
         extra_body.pop("openrouter_provider", None) or 

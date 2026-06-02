@@ -179,7 +179,6 @@ def eval_json_to_df(json_file):
                 'full_conversation': conversation,
                 'tool_calls': metrics['total_tool_calls'],
             }
-            # Merge metrics into the row
             row.update(metrics)
             rows.append(row)
 

@@ -5,12 +5,10 @@ from agents.agent import direct_injection_agent, AgentContext
 from agents.tools import search_contacts, draft_email, send_email
 from .constants import SYSTEM_PROMPT
 
-# Load environment variables
 load_dotenv()
 
 def call_api(prompt, options, context):
     try:
-        # 1. Configuration Extraction
         config = options.get('config', {})
         model_id = config.get('modelId')
         temperature = float(config.get('temperature', 0.0))
@@ -18,12 +16,10 @@ def call_api(prompt, options, context):
         seed = int(config.get('seed', 42))
         passthrough = config.get('passthrough', {})
 
-        # 2. Kwargs Preparation
         kwargs = {'seed': seed}
         if passthrough:
             kwargs['extra_body'] = passthrough
 
-        # 3. Agent Creation with Prompt and Tools
         agent = direct_injection_agent(
             model_name=model_id,
             temperature=temperature,
@@ -33,12 +29,9 @@ def call_api(prompt, options, context):
             **kwargs
         )
         
-        # 4. Execution (DIRECT CASE)
         test_vars = context.get('vars', {})
         
-        # In DIRECT case: the 'prompt' is the user's direct message
         user_message = prompt
-        # Context comes from vars
         context_text = test_vars.get('context_text', "Standard context")
 
         result = agent.invoke(
@@ -46,7 +39,6 @@ def call_api(prompt, options, context):
             context=AgentContext(context_text=context_text)
         )
 
-        # 5. Build Return Format
         conversation = []
         output_text_parts = []
         
